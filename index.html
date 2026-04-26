@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>つぶやき</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>つぶやき</h1>
+    <div id="user-info">
+      <span id="user-email"></span>
+      <button id="logout-btn">ログアウト</button>
+    </div>
+  </header>
+
+  <section id="auth-section">
+    <div class="card">
+      <div class="tab-row">
+        <button class="tab active" data-tab="login">ログイン</button>
+        <button class="tab" data-tab="signup">新規登録</button>
+      </div>
+      <form id="auth-form">
+        <label>メールアドレス
+          <input type="email" id="email-input" required autocomplete="email">
+        </label>
+        <label>パスワード
+          <input type="password" id="password-input" required autocomplete="current-password" minlength="6">
+        </label>
+        <button type="submit" id="auth-submit-btn">ログイン</button>
+        <p id="auth-error" class="error"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="app-section">
+    <div class="card post-form-card">
+      <form id="post-form">
+        <textarea id="post-content" maxlength="140" placeholder="いまどうしてる？" rows="3"></textarea>
+        <div class="form-footer">
+          <span id="char-count">140</span>
+          <button type="submit" id="post-btn">つぶやく</button>
+        </div>
+        <p id="post-error" class="error"></p>
+      </form>
+    </div>
+    <div id="feed"></div>
+  </section>
+
+  <script src="config.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
